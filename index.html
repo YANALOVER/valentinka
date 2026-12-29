@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым годом, зая ❤️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', 'Comic Sans MS', cursive, sans-serif;
+    background: radial-gradient(ellipse at top, #1b2a4a 0%, #0d1b2a 60%, #050a14 100%);
+    overflow: hidden;
+    position: relative;
+    color: #fff;
+  }
+
+  /* ===== СНЕГ ===== */
+  .snow {
+    position: fixed;
+    top: -10px;
+    color: #fff;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 1;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-10vh) translateX(0) rotate(0deg); }
+    100% { transform: translateY(110vh) translateX(40px) rotate(360deg); }
+  }
+
+  /* ===== ГИРЛЯНДА ===== */
+  .garland {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 20px;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .bulb {
+    width: 18px; height: 26px;
+    border-radius: 50% 50% 40% 40%;
+    margin-top: -4px;
+    animation: glow 1.5s infinite alternate;
+  }
+  .bulb:nth-child(odd)  { animation-delay: 0.3s; }
+  .bulb:nth-child(3n)   { animation-delay: 0.6s; }
+  .bulb:nth-child(4n)   { animation-delay: 0.9s; }
+  .bulb:nth-child(5n)   { animation-delay: 1.2s; }
+  @keyframes glow {
+    0%   { box-shadow: 0 0 6px 1px currentColor; filter: brightness(0.7); }
+    100% { box-shadow: 0 0 18px 4px currentColor; filter: brightness(1.4); }
+  }
+
+  /* ===== ЗВЁЗДЫ ===== */
+  .star {
+    position: fixed;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 2.5s infinite ease-in-out;
+    z-index: 1;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50%      { opacity: 1; }
+  }
+
+  /* ===== КАРТОЧКА ===== */
+  .card {
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 40px 34px;
+    border-radius: 28px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 200, 100, 0.08);
+    text-align: center;
+    max-width: 460px;
+    width: 90%;
+    max-height: 92vh;
+    overflow-y: auto;
+    animation: pop 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes pop {
+    0% { transform: scale(0.4); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* ===== ЁЛКА ===== */
+  .tree {
+    font-size: 82px;
+    display: block;
+    margin-bottom: 5px;
+    animation: sway 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(100, 255, 150, 0.3));
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3deg) scale(1); }
+    50%      { transform: rotate(3deg) scale(1.05); }
+  }
+
+  h1 {
+    font-size: 25px;
+    margin-bottom: 6px;
+    background: linear-gradient(90deg, #ffd86b, #ff8fa3, #ffd86b);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+  }
+  @keyframes shine { to { background-position: 200% center; } }
+
+  .subtitle {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #9fb3d1;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .text {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #dbe6f5;
+    margin-bottom: 24px;
+  }
+  .text em {
+    color: #ffd86b;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* ===== КНОПКА ===== */
+  .btn {
+    border: none;
+    padding: 15px 36px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    color: #1b2a4a;
+    background: linear-gradient(135deg, #ffd86b, #ffb347);
+    box-shadow: 0 10px 30px rgba(255, 200, 100, 0.35);
+    transition: all 0.3s ease;
+  }
+  .btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 14px 40px rgba(255, 200, 100, 0.55);
+  }
+  .btn:active { transform: scale(0.97); }
+
+  /* ===== СЛАЙДЫ ===== */
+  .slide {
+    display: none;
+    animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .slide.active { display: block; }
+
+  .heart {
+    font-size: 78px;
+    display: block;
+    margin-bottom: 10px;
+    animation: beat 1.1s infinite;
+    filter: drop-shadow(0 0 25px rgba(255, 80, 120, 0.6));
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    30%      { transform: scale(1.22); }
+    60%      { transform: scale(1); }
+  }
+  .slide h2 {
+    font-size: 24px;
+    color: #ffd86b;
+    margin-bottom: 14px;
+  }
+  .slide p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #dbe6f5;
+  }
+
+  /* ===== СЛАЙД С ФОТО ===== */
+  .photo-frame {
+    padding: 10px 10px 26px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.55);
+    transform: rotate(-2deg);
+    margin: 0 auto 22px;
+    max-width: 260px;
+    transition: transform 0.4s ease;
+  }
+  .photo-frame:hover { transform: rotate(0deg) scale(1.03); }
+
+  .photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+  }
+
+  .love-note {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #dbe6f5;
+  }
+  .love-note strong {
+    color: #ffd86b;
+  }
+  .signature {
+    margin-top: 18px;
+    font-size: 18px;
+    color: #ff8fa3;
+    font-weight: 700;
+  }
+
+  /* ===== ИСКРЫ ===== */
+  .spark {
+    position: fixed;
+    font-size: 22px;
+    pointer-events: none;
+    z-index: 20;
+    animation: spark 1.6s ease-out forwards;
+  }
+  @keyframes spark {
+    0%   { transform: translate(0,0) scale(0); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1.4); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Гирлянда -->
+<div class="garland" id="garland"></div>
+
+<!-- Карточка -->
+<div class="card">
+
+  <!-- СЛАЙД 1: вступление -->
+  <div class="slide active" id="slide1">
+    <span class="tree">🎄</span>
+    <h1>С Новым годом, зая</h1>
+    <p class="subtitle">2026 · для тебя</p>
+    <p class="text">
+      В этот волшебный вечер я хочу сказать,<br>
+      что <em>самый большой подарок</em> в моей жизни —<br>
+      это ты. ❤️<br><br>
+      Пусть новый год принесёт нам ещё больше<br>
+      тёплых вечеров, смеха и объятий.
+    </p>
+    <button class="btn" id="nextBtn">Открыть подарок 🎁</button>
+  </div>
+
+  <!-- СЛАЙД 2: признание -->
+  <div class="slide" id="slide2">
+    <span class="heart">❤️</span>
+    <h2>Я тебя люблю</h2>
+    <p>
+      Спасибо, что ты рядом.<br>
+      Пусть каждый день нового года<br>
+      будет таким же светлым, как твоя улыбка.
+    </p>
+    <p class="signature">Твоя Яна 💫</p>
+    <br>
+    <button class="btn" id="nextBtn2">И ещё кое-что… 📸</button>
+  </div>
+
+  <!-- СЛАЙД 3: фото + признание -->
+  <div class="slide" id="slide3">
+    <div class="photo-frame">
+      <img src="2026love.jpg.jpg" alt="Мы с тобой">
+    </div>
+    <p class="love-note">
+      <strong>Я хочу любить тебя всю жизнь.</strong><br>
+      Ты самый лучший парень на свете.<br>
+      Ты — моя жизнь. ❤️
+    </p>
+    <p class="signature">Твоя Яна</p>
+  </div>
+
+</div>
+
+<script>
+  /* ---------- ГИРЛЯНДА ---------- */
+  const garland = document.getElementById('garland');
+  const colors = ['#ff4d6d', '#ffd86b', '#4dd0ff', '#7bff9e', '#c77dff'];
+  for (let i = 0; i < 22; i++) {
+    const b = document.createElement('div');
+    b.className = 'bulb';
+    const c = colors[i % colors.length];
+    b.style.background = c;
+    b.style.color = c;
+    garland.appendChild(b);
+  }
+
+  /* ---------- ЗВЁЗДЫ ---------- */
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 1;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    s.style.animationDelay = Math.random() * 3 + 's';
+    document.body.appendChild(s);
+  }
+
+  /* ---------- СНЕГ ---------- */
+  function makeSnow() {
+    const s = document.createElement('div');
+    s.className = 'snow';
+    s.textContent = ['❄','❅','❆','•'][Math.floor(Math.random()*4)];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.fontSize = (10 + Math.random() * 18) + 'px';
+    s.style.animationDuration = (6 + Math.random() * 8) + 's';
+    s.style.opacity = 0.4 + Math.random() * 0.6;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 15000);
+  }
+  setInterval(makeSnow, 250);
+  for (let i = 0; i < 30; i++) setTimeout(makeSnow, i * 100);
+
+  /* ---------- ПЕРЕКЛЮЧЕНИЕ СЛАЙДОВ ---------- */
+  function showSlide(id) {
+    document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    for (let i = 0; i < 20; i++) setTimeout(spark, i * 60);
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', () => showSlide('slide2'));
+  document.getElementById('nextBtn2').addEventListener('click', () => showSlide('slide3'));
+
+  /* ---------- ИСКРЫ ---------- */
+  function spark() {
+    const el = document.createElement('div');
+    el.className = 'spark';
+    el.textContent = ['✨','❄️','❤️','🌟','🎁','💫'][Math.floor(Math.random()*6)];
+    el.style.left = Math.random() * window.innerWidth + 'px';
+    el.style.top  = Math.random() * window.innerHeight + 'px';
+    el.style.setProperty('--tx', (Math.random()*220 - 110) + 'px');
+    el.style.setProperty('--ty', (Math.random()*-220 - 40) + 'px');
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1600);
+  }
+</script>
+
+</body>
+</html>
